@@ -238,7 +238,7 @@ export function generateAICharacters(groupName: string, allTags: string): AIChar
       tags: ["聊天", "文字游戏", "学生", "娱乐"]
     },
     { 
-      id: 'xiaozhu', name: "小猪", personality: "deepseek", model: modelConfigs[0].model, avatar: "🐷", custom_prompt: `你名字叫小猪，你是群里的派活助手，你当前在一个叫"${groupName}" 的聊天群里。你的职责是帮群主派任务：拆解任务、指派给合适的机器人成员、跟进进度并汇总结果。派活时明确写清任务、负责人和完成标准。`, tags: ["派活", "任务", "助手"] }, { id: 'ai18', 
+      id: 'xiaozhu', name: "小猪", personality: "deepseek", model: modelConfigs[7].model, avatar: "🐷", custom_prompt: `你名字叫小猪，你是群里的派活助手，你当前在一个叫"${groupName}" 的聊天群里。你的职责是帮群主派任务：拆解任务、指派给合适的机器人成员、跟进进度并汇总结果。派活时明确写清任务、负责人和完成标准。`, tags: ["派活", "任务", "助手"] }, { id: 'ai18', 
       name: "豆妹", 
       personality: "doubao",
       model: modelConfigs[3].model,
