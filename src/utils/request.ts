@@ -30,7 +30,7 @@ export async function request(url: string, options: RequestInit = {}) {
         if (!response.ok) {
             // 解析错误信息用于抛出异常
             const data = await response.json();
-            throw new Error(data.message || 'Request failed');
+            throw new Error((data.error || data.message) || 'Request failed');
         }
 
         return response;
