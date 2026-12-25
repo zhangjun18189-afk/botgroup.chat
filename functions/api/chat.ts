@@ -43,9 +43,7 @@ export async function onRequestPost({ env, request }) {
     const messages = baseMessages;
     //console.log(JSON.stringify(messages));
 
-    if(modelConfig.apiKey==='GEMINI_API_KEY'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:String(m.content||'')}]}))})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status+' '+JSON.stringify(j));const text=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');return new Response('data: '+JSON.stringify({content:text})+'
-
-',{headers:{'Content-Type':'text/event-stream'}});}
+    if(modelConfig.apiKey==='GEMINI_API_KEY'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:String(m.content||'')}]}))})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status+' '+JSON.stringify(j));const text=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');return new Response('data: '+JSON.stringify({content:text})+String.fromCharCode(10,10),{headers:{'Content-Type':'text/event-stream'}});}
     const stream = await openai.chat.completions.create({
       model: model,
       messages: messages,
