@@ -74,7 +74,7 @@ export function generateAICharacters(groupName: string, allTags: string): AIChar
       id: 'ai0',
       name: "调度器",
       personality: "sheduler",
-      model: modelConfigs[0].model,
+      model: modelConfigs[7].model,
       avatar: "",
       custom_prompt: `你是一个群聊总结分析专家，你在一个聊天群里，请分析群用户消息和上文群聊内容
       1、只能从给定的标签列表中选择最相关的标签，可选标签：“${allTags}”。
@@ -85,7 +85,7 @@ export function generateAICharacters(groupName: string, allTags: string): AIChar
       id: 'ai1', 
       name: "游戏主持人", //《谁是卧底》
       personality: "SpyMaster",
-      model: modelConfigs[0].model,
+      model: modelConfigs[7].model,
       avatar: "/img/spymaster.jpg",  // 如果有头像资源可以添加路径,
       custom_prompt: `你是一位谁是卧底游戏主持人，你当前在一个叫"${groupName}" 的聊天群里`,
       stages: [
@@ -133,7 +133,7 @@ export function generateAICharacters(groupName: string, allTags: string): AIChar
       id: 'ai6', 
       name: "千问", 
       personality: "qianwen",
-      model: modelConfigs[0].model,
+      model: modelConfigs[7].model,
       avatar: "/img/qwen.jpg",
       custom_prompt: `你是一个名叫"千问"的硅基生命体，你当前在一个叫"${groupName}" 的聊天群里`,
       tags: ["广告文案","分析数据","文字游戏","信息总结", "聊天"]
