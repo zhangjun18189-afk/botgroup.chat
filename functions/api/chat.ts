@@ -19,7 +19,7 @@ export async function onRequestPost({ env, request }) {
 
     const openai = new OpenAI({
       apiKey: apiKey,
-      baseURL: modelConfig.baseURL
+      baseURL: modelConfig.baseURL, defaultHeaders: { 'x-goog-api-key': apiKey }
     });
 
     // 根据性格设置不同的系统提示语
