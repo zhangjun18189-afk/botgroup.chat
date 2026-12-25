@@ -31,12 +31,12 @@ export const modelConfigs = [
     baseURL: "https://open.bigmodel.cn/api/paas/v4/"
   },
   {
-    model: "gemini-2.5-flash",//调度模型
+    model: "gemini-flash-latest",//调度模型
     apiKey: "GEMINI_API_KEY",
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
   },
   {
-    model: "gemini-2.5-flash",
+    model: "gemini-flash-latest",
     apiKey: "GEMINI_API_KEY",
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
   },
