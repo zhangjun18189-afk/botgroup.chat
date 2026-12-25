@@ -448,12 +448,12 @@ const ChatUI = () => {
         console.error("发送消息失败:", error);
         messageHistory.push({
           role: 'user',
-          content: aiMessage.sender.name + "对不起，我还不够智能，服务又断开了(错误：" + error.message + ")。",
+          content: aiMessage.sender.name + "对不起，我还不够智能，服务又断开了(错误：" + (error.response?.data?.error || error.message) + ")。",
           name: aiMessage.sender.name
         });
         setMessages(prev => prev.map(msg => 
           msg.id === aiMessage.id 
-            ? { ...msg, content: "对不起，我还不够智能，服务又断开了(错误：" + error.message + ")。", isError: true }
+            ? { ...msg, content: "对不起，我还不够智能，服务又断开了(错误：" + (error.response?.data?.error || error.message) + ")。", isError: true }
             : msg
         ));
       }
