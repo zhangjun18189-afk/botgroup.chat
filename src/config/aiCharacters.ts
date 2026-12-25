@@ -31,14 +31,14 @@ export const modelConfigs = [
     baseURL: "https://open.bigmodel.cn/api/paas/v4/"
   },
   {
-    model: "qwen-turbo",//调度模型
-    apiKey: "DASHSCOPE_API_KEY", // 这里存储环境变量的 key 名称
-    baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "gemini-2.5-flash",//调度模型
+    apiKey: "GEMINI_API_KEY",
+    baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
   },
   {
-    model: "deepseek-chat",
-    apiKey: "DEEPSEEK_API_KEY",
-    baseURL: "https://api.deepseek.com/v1"
+    model: "gemini-2.5-flash",
+    apiKey: "GEMINI_API_KEY",
+    baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
   },
   {
     model: "moonshot-v1-8k",
