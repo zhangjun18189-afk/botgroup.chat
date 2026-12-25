@@ -81,7 +81,7 @@ export async function onRequestPost({ env, request }) {
   } catch (error) {
     console.error(error.message);
     return Response.json(
-      { error: error.message },
+      { error: (error.status||'')+' '+(error.code||'')+' '+error.message+' '+JSON.stringify(error.error||{}) },
       { status: 500 }
     );
   }
