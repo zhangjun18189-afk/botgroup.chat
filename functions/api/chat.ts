@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 import { modelConfigs } from '../../src/config/aiCharacters';
 
-export async function onRequestPost({ env, request }) {
+async function glmToken(k){const [id,secret]=k.split('.');if(!id||!secret)return k;const enc=new TextEncoder();const b64=(s)=>btoa(s).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');const now=Date.now();const data=b64(JSON.stringify({alg:'HS256',sign_type:'SIGN'}))+'.'+b64(JSON.stringify({api_key:id,exp:now+3600000,timestamp:now}));const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=await crypto.subtle.sign('HMAC',key,enc.encode(data));return data+'.'+btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');} export async function onRequestPost({ env, request }) {
   try {
     const { message, custom_prompt, history, aiName, index, model = "qwen-plus" } = await request.json();
     
@@ -18,7 +18,7 @@ export async function onRequestPost({ env, request }) {
     }
 
     const openai = new OpenAI({
-      apiKey: apiKey,
+      apiKey: modelConfig.baseURL.includes('bigmodel') ? await glmToken(apiKey) : apiKey,
       baseURL: modelConfig.baseURL, defaultHeaders: { 'x-goog-api-key': apiKey }
     });
 
