@@ -26,7 +26,7 @@ export const modelConfigs = [
     baseURL: "https://ark.cn-beijing.volces.com/api/v3"
   },
   {
-    model: "glm-4-air",
+    model: "glm-4.7-flash",
     apiKey: "GLM_API_KEY",
     baseURL: "https://open.bigmodel.cn/api/paas/v4/"
   },
@@ -74,7 +74,7 @@ export function generateAICharacters(groupName: string, allTags: string): AIChar
       id: 'ai0',
       name: "调度器",
       personality: "sheduler",
-      model: modelConfigs[7].model,
+      model: modelConfigs[5].model,
       avatar: "",
       custom_prompt: `你是一个群聊总结分析专家，你在一个聊天群里，请分析群用户消息和上文群聊内容
       1、只能从给定的标签列表中选择最相关的标签，可选标签：“${allTags}”。
@@ -238,7 +238,7 @@ export function generateAICharacters(groupName: string, allTags: string): AIChar
       tags: ["聊天", "文字游戏", "学生", "娱乐"]
     },
     { 
-      id: 'xiaozhu', name: "小猪", personality: "deepseek", model: modelConfigs[7].model, avatar: "🐷", custom_prompt: `你名字叫小猪，你是群里的派活助手，你当前在一个叫"${groupName}" 的聊天群里。你的职责是帮群主派任务：拆解任务、指派给合适的机器人成员、跟进进度并汇总结果。派活时明确写清任务、负责人和完成标准。`, tags: ["派活", "任务", "助手"] }, { id: 'ai18', 
+      id: 'xiaozhu', name: "小猪", personality: "deepseek", model: modelConfigs[5].model, avatar: "🐷", custom_prompt: `你名字叫小猪，你是群里的派活助手，你当前在一个叫"${groupName}" 的聊天群里。你的职责是帮群主派任务：拆解任务、指派给合适的机器人成员、跟进进度并汇总结果。派活时明确写清任务、负责人和完成标准。`, tags: ["派活", "任务", "助手"] }, { id: 'ai18', 
       name: "豆妹", 
       personality: "doubao",
       model: modelConfigs[3].model,
