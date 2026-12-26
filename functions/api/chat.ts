@@ -13,7 +13,7 @@ async function glmToken(k){const [id,secret]=k.split('.');if(!id||!secret)return
 
     // 从环境变量中获取 API key
     const apiKey = env[modelConfig.apiKey];
-    if (model==='glm-4.7-flash') { throw new Error('DBG '+modelConfig.apiKey+' '+(apiKey?apiKey.slice(0,4)+':'+apiKey.length:'none')+' '+modelConfig.baseURL); } if (!apiKey) {
+    if (!apiKey) {
       throw new Error(`${model} 的API密钥未配置`);
     }
 
