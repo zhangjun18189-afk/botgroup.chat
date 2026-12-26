@@ -18,8 +18,8 @@ async function glmToken(k){const [id,secret]=k.split('.');if(!id||!secret)return
     }
 
     const openai = new OpenAI({
-      apiKey: modelConfig.baseURL.includes('bigmodel') ? await glmToken(apiKey) : apiKey,
-      baseURL: modelConfig.baseURL, defaultHeaders: { 'x-goog-api-key': apiKey }
+      apiKey: apiKey,
+      baseURL: modelConfig.baseURL, defaultHeaders: modelConfig.baseURL.includes('bigmodel') ? {} : { 'x-goog-api-key': apiKey }
     });
 
     // 根据性格设置不同的系统提示语
